@@ -1,0 +1,25 @@
+{
+  "density_min_fm3": 0.08,
+  "density_max_fm3": 1.28,
+  "density_points": 40,
+  "n_training_sets": 200,
+  "parameter_spread": 0.05,
+  "test_every": 5,
+  "polynomial_degree": 3,
+  "thermo_tolerance": 0.001,
+  "max_rel_error": 0.01,
+  "flag_rate": 0.05,
+  "benchmark_sets": 20,
+  "benchmark_seed": 7,
+  "reasons": {
+    "density grid": "0.5 to 8 times nuclear saturation density (0.16 fm^-3): from the outer core to the centre of heavy neutron stars. 40 log-spaced points put more points at low density, where the EoS changes fastest.",
+    "n_training_sets": "A cubic fit in 6 couplings has 84 coefficients; 160 training sets (after holding out 40) give about two sets per coefficient. The exact solver makes 200 sets in about 5 seconds.",
+    "parameter_spread": "+-5% around the published NL3, GM1 and TM1 couplings: a sensitivity study around fitted models. Wider spreads include nearly unbound sets with almost zero pressure.",
+    "test_every": "Every 5th set (20%) is held out, so accuracy is measured on couplings the surrogate never saw.",
+    "polynomial_degree": "Cubic is smooth in the couplings, so derivatives such as the speed of sound stay clean. A quadratic fit was not accurate enough; higher degrees need more data.",
+    "thermo_tolerance": "The exact solver's own error in P = n de/dn - e is about 1e-4, so 1e-3 (ten times larger) only fails real inconsistencies.",
+    "max_rel_error": "1% in pressure is far below the 20-35% differences between published parameter sets, so the surrogate cannot change which model fits the data.",
+    "flag_rate": "A density goes to the exact solver if more than 5% of held-out sets fail there (3 or more of 40), so one or two outlier sets cannot flag a density on their own.",
+    "benchmark_sets": "20 new sets the surrogate never saw keep the exact-solver timing under a second; the fixed seed makes the benchmark reproducible."
+  }
+}

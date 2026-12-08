@@ -1,0 +1,18 @@
+# Configuration for the exact RMF equation-of-state solver.
+
+parameter_file: parameter_sets.csv
+parameter_set: NL3          # one of the rows in parameter_sets.csv
+
+# Baryon density grid for beta-equilibrated neutron-star matter (fm^-3).
+# n0 = 0.16 fm^-3 is nuclear saturation density; the grid runs 0.5 n0 to 8 n0.
+saturation_density_fm3: 0.16
+density_grid:
+  n_min_fm3: 0.08
+  n_max_fm3: 1.28
+  n_points: 120
+
+solver:
+  xtol: 1.0e-14             # root-finder tolerance for mean fields and proton fraction
+
+output:
+  directory: output
