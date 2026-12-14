@@ -16,6 +16,17 @@ S = json.load(open("surrogate_settings.json"))
 N_GRID = np.geomspace(S["density_min_fm3"], S["density_max_fm3"], S["density_points"])
 
 
+def check_causality(eps,P):
+    cs2=np.gradient(P,axis=-1)/np.gradient(eps,axis=-1)
+    return (cs2>=0)&(cs2<=1)
+
+
+def check_thermo(n,eps,P):
+    slope=np.gradient(eps,n,axis=-1,edge_order=2)
+    err=np.abs(n*slope-eps-P)/(eps+P)
+    return err<S["thermo_tolerance"]
+
+
 def exact_curves(param_sets, n=N_GRID):
     """Couplings X, energy density EPS, pressure P (MeV/fm^3) and base set name for each parameter set."""
     X, EPS, P, base = [], [], [], []
